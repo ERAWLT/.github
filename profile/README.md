@@ -1,12 +1,12 @@
-# 🏛️ About ERA
+# 🏛️ About ERA Devices
 
-**Era** is dedicated to building a new standard in secure, open-source hardware wallets for digital assets. Our mission is to empower users with fully transparent, independently verifiable code and robust security features that safeguard their private keys offline. By combining secure hardware elements, trusted open-source firmware, and a user-centric design, we aim to make managing cryptocurrencies intuitive, transparent, and exceptionally safe.
+**ERA** is dedicated to building a new standard in secure, open-source hardware wallets for digital assets. Our mission is to empower users with fully transparent, independently verifiable code and robust security features that safeguard their private keys offline. By combining secure hardware elements, trusted open-source firmware, and a user-centric design, we aim to make managing cryptocurrencies intuitive, transparent, and exceptionally safe.
 
 ---
 
-# 🏦 Era Wallet
+# 🏦 ERA Wallet
 
-<p align="center"> <img src="images/ERaWallet.png" alt="Era Wallet Prototype" width="300"/> </p>
+<p align="center"> <img src="assets/ERaWallet.png" alt="Era Wallet Prototype" width="300"/> </p>
 
 ## 📝 Overview
 
@@ -14,7 +14,7 @@ Era Wallet introduces a new generation of crypto asset management. By utilizing 
 
 ## 📂 Repositories
 
-- 📦 **Main Firmware**: [Era-Firmware](https://github.com/ERAWLT/Era-Wallet-Firmware)  
+- 📦 **Main Firmware**: [Era-Firmware](https://github.com/ERAWLT/Era-Firmware)  
   Contains the primary application logic, user interface, wallet generation, transaction signing, and secure key handling code.
 
 - ⚙️ **Bootloader (MCUBoot-based)**: [Era-Wallet-Bootloader](https://github.com/ERAWLT/Era-Bootloader)  
@@ -75,13 +75,13 @@ Era Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-
 
 For detailed instructions on building, flashing, and working with each firmware component, please refer to the respective repository’s README:
 
-- 🏁 **Bootstrapper**: [Era-Wallet-Bootstrapper](https://github.com/YourOrganization/Era-Wallet-Bootstrapper)  
+- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/Era-Bootstrapper)  
   Visit the repository’s README for guidance on building and flashing the bootstrapper.
 
-- ⚙️ **Bootloader (MCUBoot-based)**: [Era-Wallet-Bootloader](https://github.com/YourOrganization/Era-Wallet-Bootloader)  
+- ⚙️ **Bootloader (MCUBoot-based)**: [ERA-Bootloader](https://github.com/ERAWLT/Era-Bootloader)  
   Consult the repository’s README for instructions on compiling, flashing, and updating the secure bootloader.
 
-- 📦 **Main Firmware**: [Era-Wallet-Firmware](https://github.com/YourOrganization/Era-Wallet-Firmware)  
+- 📦 **Main Firmware**: [ERA-Firmware](https://github.com/ERAWLT/Era-Firmware)  
   Check the repository’s README to learn how to build and deploy the main firmware, as well as configure key features and settings.
 
 ## 🤝 Contributing
