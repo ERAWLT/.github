@@ -10,22 +10,22 @@
 
 ## 📝 Overview
 
-Era Wallet introduces a new generation of crypto asset management. By utilizing a secure microcontroller with robust bootloaders and secure elements, Era Wallet ensures that private keys remain isolated from network-connected environments while maintaining a user-friendly interface. Equipped with a large, high-contrast e-ink display, simple touch controls, and advanced security mechanisms, Era Wallet provides peace of mind for both novice users and seasoned crypto enthusiasts.
+ERA Wallet introduces a new generation of crypto asset management. By utilizing a secure microcontroller with robust bootloaders and secure elements, ERA Wallet ensures that private keys remain isolated from network-connected environments while maintaining a user-friendly interface. Equipped with a large, high-contrast e-ink display, simple touch controls, and advanced security mechanisms, ERA Wallet provides peace of mind for both novice users and seasoned crypto enthusiasts.
 
 ## 📂 Repositories
 
-- 📦 **Main Firmware**: [Era-Firmware](https://github.com/ERAWLT/Era-Firmware)  
+- 📦 **Main Firmware**: [ERA-Firmware](https://github.com/ERAWLT/Era-Firmware)  
   Contains the primary application logic, user interface, wallet generation, transaction signing, and secure key handling code.
 
-- ⚙️ **Bootloader (MCUBoot-based)**: [Era-Wallet-Bootloader](https://github.com/ERAWLT/Era-Bootloader)  
+- ⚙️ **Bootloader (MCUBoot-based)**: [ERA-Bootloader](https://github.com/ERAWLT/Era-Bootloader)  
   Responsible for securely verifying the main firmware image signature and updating the main firmware. Ensures that only authenticated and cryptographically signed code can be executed.
 
-- 🏁 **Bootstrapper**: [Era-Bootstrapper](https://github.com/ERAWLT/Era-Bootstrapper)  
+- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/Era-Bootstrapper)  
   A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
 
 ## 🏗️ Firmware Architecture and Memory Layout
 
-Era Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-M7 based microcontroller offering advanced security and cryptographic capabilities. The Era Wallet firmware comprises three main components stored in distinct regions of flash memory:
+ERA Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-M7 based microcontroller offering advanced security and cryptographic capabilities. The ERA Wallet firmware comprises three main components stored in distinct regions of flash memory:
 
 - 🏁 **Bootstrapper (0x08000000)**:  
   The initial piece of code that executes on device startup. It verifies the bootloader image signature using the secure element, ensuring any updates are trusted before passing control onwards.
@@ -34,7 +34,7 @@ Era Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-
   The Bootloader verifies the main firmware image signature and handles secure firmware updates. In the event of corruption or misconfiguration, a backup copy allows safe recovery. Both copies enforce strict integrity checks and cryptographic verifications using the secure element to prevent unauthorized code execution.
 
 - 🧭 **Main Firmware (0x08060000)**:  
-  This is the heart of the Era Wallet. It includes the main application logic—wallet generation, signing operations, user interface, secure key handling, and more. This firmware layer draws on multiple entropy sources and is loaded only after its image signature is verified, ensuring a continuous chain of trust.
+  This is the heart of the ERA Wallet. It includes the main application logic—wallet generation, signing operations, user interface, secure key handling, and more. This firmware layer draws on multiple entropy sources and is loaded only after its image signature is verified, ensuring a continuous chain of trust.
 
 ## ✨ Key Features
 
@@ -42,7 +42,7 @@ Era Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-
   Recover your wallet with single or multiple NFC-based recovery cards. More secure and robust than paper backups, the cards are password-protected, tamper-resistant, and easy to store discreetly.
 
 - 📱 **Seamless Transaction Signing via QR Codes**:  
-  Quickly and securely sign transactions without exposing private keys to connected devices. Simply scan a QR code presented on your mobile phone and on Era Wallet’s e-ink display, verify transaction details, and confirm the signing action.
+  Quickly and securely sign transactions without exposing private keys to connected devices. Simply scan a QR code presented on your mobile phone and on ERA Wallet’s e-ink display, verify transaction details, and confirm the signing action.
 
 - 🔍 **No Blind Signing**:  
   All transaction details are displayed on a large, high-contrast 2.7-inch E Ink® screen. You can review every detail of the transaction—such as recipients, amounts, and fees—ensuring you never sign blindly.
@@ -60,16 +60,16 @@ Era Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-
   Private keys are generated using multiple entropy sources, including a robust hardware RNG, user-interactive touchpad inputs, accelerometer data, and data from the camera. This layered entropy approach, which the user has full control over, ensures maximally unpredictable seed generation.
 
 - 💳 **Sleek, Slim Form Factor at 5.5mm thick**:  
-  Era Wallet’s design is inspired by a bank card profile. Compact and lightweight, it’s easy to carry and store securely.
+  ERA Wallet’s design is inspired by a bank card profile. Compact and lightweight, it’s easy to carry and store securely.
 
 - 💦 **Water Resistance - IP68 waterproof rating for ultimate durability**:  
-  Era Wallet is designed to be water-resistant, providing protection against accidental spills, splashes, or even light rain. You can confidently carry your wallet in various environments without worrying about damage from water exposure, ensuring your funds remain secure in unpredictable situations.
+  ERA Wallet is designed to be water-resistant, providing protection against accidental spills, splashes, or even light rain. You can confidently carry your wallet in various environments without worrying about damage from water exposure, ensuring your funds remain secure in unpredictable situations.
 
 - 🔋 **Long Battery Life**:  
   Efficient power management and low-consumption components enable extended battery life of up to 180 days in standby mode and 10 hours of active use. This ensures that your hardware wallet is ready whenever you need it, even after months in storage.
 
 - 📡 **Wireless Charging**:  
-  Era Wallet supports wireless charging for hassle-free power management. Simply place the device on any compatible charging pad to recharge. This eliminates the need for cables, enhancing convenience and ensuring the device is always ready for use, even on the go.
+  ERA Wallet supports wireless charging for hassle-free power management. Simply place the device on any compatible charging pad to recharge. This eliminates the need for cables, enhancing convenience and ensuring the device is always ready for use, even on the go.
 
 ## 🚀 Getting Started
 
@@ -90,7 +90,7 @@ We welcome contributions from the community! Whether you’re a developer, secur
 
 ## 📜 License
 
-Era Wallet is released under a permissive open-source license to ensure transparency and encourage community-driven improvements. Refer to [LICENSE](LICENSE) for more details.
+ERA Wallet is released under a permissive open-source license to ensure transparency and encourage community-driven improvements. Refer to [LICENSE](LICENSE) for more details.
 
 ## 🌐 Find Us
 
