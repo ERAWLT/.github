@@ -95,7 +95,7 @@ ERA Wallet is released under a permissive open-source license to ensure transpar
 ## 🌐 Find Us
 
 - 🌐 **Website**: [Browse our website](https://era-wallet.com/)
-- 🐦 **Twitter**: [Follow us on Twitter](https://x.com/hrdwlt)
+- 🐦 **Twitter**: [Follow us on Twitter](https://x.com/era_wallet)
 - 💼 **LinkedIn**: [Connect with us on LinkedIn](https://www.linkedin.com/company/erahrdwlt/)
 - 💬 **Discord**: [Join our Discord community](https://discord.com/channels/1148943532686577734/1148943533009547352)
 - ✈️ **Telegram**: [Join our Telegram channel](https://t.me/hrdwlt)
