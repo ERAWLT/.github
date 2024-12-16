@@ -14,13 +14,13 @@ ERA Wallet introduces a new generation of crypto asset management. By utilizing 
 
 ## 📂 Repositories
 
-- 📦 **Main Firmware**: [ERA-Firmware](https://github.com/ERAWLT/Era-Firmware)  
+- 📦 **Main Firmware**: [ERA-Firmware](https://github.com/ERAWLT/ERA-Firmware)  
   Contains the primary application logic, user interface, wallet generation, transaction signing, and secure key handling code.
 
-- ⚙️ **Bootloader (MCUBoot-based)**: [ERA-Bootloader](https://github.com/ERAWLT/Era-Bootloader)  
+- ⚙️ **Bootloader (MCUBoot-based)**: [ERA-Bootloader](https://github.com/ERAWLT/ERA-Bootloader)  
   Responsible for securely verifying the main firmware image signature and updating the main firmware. Ensures that only authenticated and cryptographically signed code can be executed.
 
-- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/Era-Bootstrapper)  
+- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/ERA-Bootstrapper)  
   A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
 
 ## 🏗️ Firmware Architecture and Memory Layout
@@ -96,8 +96,8 @@ ERA Wallet is released under a permissive open-source license to ensure transpar
 
 - 🌐 **Website**: [Browse our website](https://era-wallet.com/)
 - 🐦 **Twitter**: [Follow us on Twitter](https://x.com/hrdwlt)
-- 💼 **LinkedIn**: [Connect with us on LinkedIn](https://www.linkedin.com/company/hrdwlt1)
-- 💬 **Discord**: [Join our Discord community](https://discord.com/invite/eFudQjaemy)
+- 💼 **LinkedIn**: [Connect with us on LinkedIn](https://www.linkedin.com/company/erahrdwlt/)
+- 💬 **Discord**: [Join our Discord community](https://discord.com/channels/1148943532686577734/1148943533009547352)
 - ✈️ **Telegram**: [Join our Telegram channel](https://t.me/hrdwlt)
 
 ---
