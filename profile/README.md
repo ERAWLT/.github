@@ -41,11 +41,14 @@ ERA Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-
 - 💳 **NFC Card Recovery**:  
   Recover your wallet with single or multiple NFC-based recovery cards. More secure and robust than paper backups, the cards are password-protected, tamper-resistant, and easy to store discreetly.
 
+- **🔐 Multi-Seed Wallet**:  
+   Securely manage up to **10 wallets**, each with its own unique seed phrase, all in one device!
+  
 - 📱 **Seamless Transaction Signing via QR Codes**:  
   Quickly and securely sign transactions without exposing private keys to connected devices. Simply scan a QR code presented on your mobile phone and on ERA Wallet’s e-ink display, verify transaction details, and confirm the signing action.
 
-- 🔍 **No Blind Signing**:  
-  All transaction details are displayed on a large, high-contrast 2.7-inch E Ink® screen. You can review every detail of the transaction—such as recipients, amounts, and fees—ensuring you never sign blindly.
+- 🔍 **Deep Call-Data Parsing to Prevent Blind Signing**:  
+   Our advanced library meticulously parses all transaction call-data. Every detail—recipients, amounts, fees, and more—is clearly displayed on a large, high-contrast **2.7-inch E Ink® screen**. This ensures you have full transparency and control, so you'll never sign a transaction blindly.
 
 - 🗝️ **Open Source and Audited Code**:  
   The entire codebase is open source, inviting independent audits and community contributions. Transparent security models enable users and researchers to verify the code’s integrity and reliability.
@@ -86,7 +89,7 @@ For detailed instructions on building, flashing, and working with each firmware 
 
 ## 🤝 Contributing
 
-We welcome contributions from the community! Whether you’re a developer, security researcher, or simply passionate about hardware wallets, your input is valuable. Please review our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting issues or pull requests.
+We welcome contributions from the community! Whether you’re a developer, security researcher, or simply passionate about hardware wallets, your input is valuable. Please review our [Code of Conduct](https://github.com/ERAWLT/.github-private/blob/main/CODE_OF_CONDUCT.md) before submitting issues or pull requests.
 
 ## 📜 License
 
