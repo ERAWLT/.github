@@ -48,7 +48,7 @@ ERA Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-
   Quickly and securely sign transactions without exposing private keys to connected devices. Simply scan a QR code presented on your mobile phone and on ERA Wallet’s e-ink display, verify transaction details, and confirm the signing action.
 
 - 🔍 **Deep Call-Data Parsing to Prevent Blind Signing**:  
-   Our advanced library meticulously parses all transaction call-data. Every detail—recipients, amounts, fees, and more—is clearly displayed on a large, high-contrast **2.7-inch E Ink® screen**. This ensures you have full transparency and control, so you'll never sign a transaction blindly.
+   Our advanced library meticulously parses all transaction call-data. Transaction details are clearly displayed on a large, high-contrast **2.7-inch E Ink® screen**. This ensures you have full transparency and control, so you'll never sign a transaction blindly.
 
 - 🗝️ **Open Source and Audited Code**:  
   The entire codebase is open source, inviting independent audits and community contributions. Transparent security models enable users and researchers to verify the code’s integrity and reliability.
