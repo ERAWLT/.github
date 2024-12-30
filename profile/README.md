@@ -23,6 +23,9 @@ ERA Wallet introduces a new generation of crypto asset management. By utilizing 
 - 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/ERA-Bootstrapper)  
   A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
 
+- 📐 **Hardware Schematics and 3D model**: [ERA-hardware](https://github.com/ERAWLT/ERA-hardware)   
+  Contains the device's schematics and 3D model
+  
 ## 🏗️ Firmware Architecture and Memory Layout
 
 ERA Wallet is built around the STM32H753 MCU, a high-performance Arm® Cortex®-M7 based microcontroller offering advanced security and cryptographic capabilities. The ERA Wallet firmware comprises three main components stored in distinct regions of flash memory:
@@ -87,13 +90,16 @@ For detailed instructions on building, flashing, and working with each firmware 
 - 📦 **Main Firmware**: [ERA-Firmware](https://github.com/ERAWLT/Era-Firmware)  
   Check the repository’s README to learn how to build and deploy the main firmware, as well as configure key features and settings.
 
+- 📐 **Hardware Schematics and 3D model**: [ERA-hardware](https://github.com/ERAWLT/ERA-hardware)    
+   Check the repository’s files to view the device's schematics and 3D model
+  
 ## 🤝 Contributing
 
 We welcome contributions from the community! Whether you’re a developer, security researcher, or simply passionate about hardware wallets, your input is valuable. Please review our [Code of Conduct](https://github.com/ERAWLT/.github-private/blob/main/CODE_OF_CONDUCT.md) before submitting issues or pull requests.
 
 ## 📜 License
 
-ERA Wallet is released under a permissive open-source license to ensure transparency and encourage community-driven improvements. Refer to [LICENSE](LICENSE) for more details.
+Please refer to the relevant repositories to view the applicable licences. 
 
 ## 🌐 Find Us
 
