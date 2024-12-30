@@ -90,7 +90,7 @@ We welcome contributions from the community! Whether you’re a developer, secur
 
 ## 📜 License
 
-Era Wallet is released under a permissive open-source license to ensure transparency and encourage community-driven improvements. Refer to [LICENSE](LICENSE) for more details.
+Era Wallet software and firmware is released under a permissive open-source license to ensure transparency and encourage community-driven improvements. Refer to [LICENSE](LICENSE) for more details.
 
 ## 🌐 Find Us
 
