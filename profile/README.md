@@ -6,7 +6,20 @@
 
 # 🏦 ERA Wallet
 
-<p align="center"> <img src="assets/ERaWallet.png" alt="Era Wallet Prototype" width="300"/> </p>
+<p align="center">
+  <img src="assets/ERaWallet.png" alt="ERA Wallet" width="280"/>
+</p>
+
+<p align="center">
+  <img src="https://d2j6dbq0eux0bg.cloudfront.net/images/109120894/4982513277.png" alt="ERA Wallet View 1" width="200"/>
+  &nbsp;&nbsp;
+  <img src="https://d2j6dbq0eux0bg.cloudfront.net/images/109120894/4740677787.png" alt="ERA Wallet View 3" width="200"/>
+  &nbsp;&nbsp;
+  <img src="https://d2j6dbq0eux0bg.cloudfront.net/images/109120894/4740601957.png" alt="ERA Wallet View 4" width="200"/>
+  &nbsp;&nbsp;
+  <img src="https://d2j6dbq0eux0bg.cloudfront.net/images/109120894/4982513272.png" alt="ERA Wallet View 2" width="200"/>
+  
+</p>
 
 ## 📝 Overview
 
