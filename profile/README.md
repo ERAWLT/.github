@@ -38,7 +38,7 @@ ERA Wallet introduces a new generation of crypto asset management. By utilizing 
 - ⚙️ **Bootloader (MCUBoot-based)**: [ERA-Bootloader](https://github.com/ERAWLT/ERA-Bootloader-p) `🟡 Partially Open`  
   Responsible for securely verifying the main firmware image signature and updating the main firmware. Ensures that only authenticated and cryptographically signed code can be executed.
 
-- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/ERA-Bootstrapper-p) `🟢 Fully Open`  
+- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/ERA-Bootstrapper-p) `🟡 Partially Open`  
   A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
 
 - 📱 **Companion App**: [ERA-Companion-App](https://github.com/ERAWLT/era-companion-app) `🟢 Fully Open`  
