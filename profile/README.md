@@ -27,7 +27,7 @@ ERA Wallet introduces a new generation of crypto asset management. By utilizing 
 
 ## 🔁 Verify the Firmware
 
-Every firmware release is reproducible. Each release of [ERA-firmware](https://github.com/ERAWLT/ERA-firmware/releases) carries the signed firmware image and its hash; build the release's tag in the Docker image the repository provides and you get the same firmware image, byte for byte. The steps are in the [ERA-firmware README](https://github.com/ERAWLT/ERA-firmware#verify-a-release).
+Firmware releases are reproducible. Each release on [ERA-firmware's Releases page](https://github.com/ERAWLT/ERA-firmware/releases) carries the signed firmware image and its hash; build the release's tag in the Docker image the repository provides and you get the same firmware image, byte for byte. The steps are in the [ERA-firmware README](https://github.com/ERAWLT/ERA-firmware#verify-a-release).
 
 ## 📂 Repositories
 
@@ -53,7 +53,7 @@ Every firmware release is reproducible. Each release of [ERA-firmware](https://g
 
 ## 🏗️ Secure Boot Architecture and Memory Layout
 
-ERA Wallet implements a **multi-stage secure boot sequence** that establishes an unbroken chain of trust from power-on to application execution. Built around the STM32H753 MCU—a high-performance Arm® Cortex®-M7 microcontroller with hardware-backed security features—the device ensures that only cryptographically authenticated code can ever run. Each stage verifies the next before transferring control, making it computationally infeasible for malicious or tampered firmware to execute.
+ERA Wallet implements a **multi-stage secure boot sequence** that establishes an unbroken chain of trust from power-on to application execution. Built around the STM32H753 MCU—a high-performance Arm® Cortex®-M7 microcontroller with hardware-backed security features—the device is built so that only code signed by ERA runs: each stage verifies the signature of the next before transferring control, and an image that fails the check is not started.
 
 The firmware comprises three distinct components, each residing in protected regions of flash memory:
 
@@ -66,7 +66,7 @@ The firmware comprises three distinct components, each residing in protected reg
 - 🧭 **Main Firmware (0x08060000)** — *Verified by Bootloader*  
   The application layer executes only after passing the Bootloader's signature verification. This is where wallet generation, transaction signing, user interface, and secure key management reside. By the time the Main Firmware runs, two independent verification stages have confirmed its authenticity. Combined with RDP Level 2 flash protection (which prevents external read-out of firmware and secrets), this layered architecture ensures that private keys and sensitive operations remain protected against both software exploits and physical attack vectors.
 
-> 🔐 **Why This Matters:** Each verification stage is cryptographically independent—compromising one layer does not grant access to the next. This defense-in-depth approach mirrors security architectures used in banking HSMs and military-grade systems, adapted for a consumer hardware wallet.
+> 🔐 **Why This Matters:** every stage checks the signature of the next before it runs it, starting from a bootstrapper that cannot be altered after production, so a modified bootloader or firmware is refused rather than started.
 
 ## ✨ Key Features
 
@@ -117,7 +117,7 @@ We welcome contributions from the community! Whether you’re a developer, secur
 
 ## 📜 License
 
-Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. Specific license terms are in each repository's LICENSE file.
+Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. Specific license terms are in each repository's LICENSE file.
 
 ## 🌐 Find Us
 
