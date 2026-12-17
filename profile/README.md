@@ -1,6 +1,6 @@
 # 🏛️ About ERA Devices
 
-**ERA** is redefining what a hardware wallet can be—**uncompromising security meets premium design**. Our open-source firmware, secure element architecture, and intuitive interface come together in a sleek, credit-card form factor that doesn't ask you to choose between safety and elegance. Manage up to **10 wallets** on a single device, sign transactions air-gapped via QR codes, and verify every line of code yourself. No compromises. No blind trust. Just complete control over your digital assets.
+**ERA** is redefining what a hardware wallet can be—**uncompromising security meets premium design**. Our published firmware source, secure element architecture, and intuitive interface come together in a sleek, credit-card form factor that doesn't ask you to choose between safety and elegance. Manage up to **10 wallets** on a single device, sign transactions air-gapped via QR codes, and rebuild the firmware yourself to check that it is the one ERA ships. No compromises. No blind trust. Just complete control over your digital assets.
 
 ---
 
@@ -25,41 +25,48 @@
 
 ERA Wallet introduces a new generation of crypto asset management. By utilizing a secure microcontroller with robust bootloaders and secure elements, ERA Wallet ensures that private keys remain isolated from network-connected environments while maintaining a user-friendly interface. Equipped with a large, high-contrast e-ink display with a bright backlight, simple touch controls, and advanced security mechanisms, ERA Wallet provides peace of mind for both novice users and seasoned crypto enthusiasts.
 
+## 🔁 Verify the Firmware
+
+Firmware releases are reproducible. Each release on [ERA-firmware's Releases page](https://github.com/ERAWLT/ERA-firmware/releases) carries the signed firmware image and its hash; build the release's tag in the Docker image the repository provides and you get the same firmware image, byte for byte. The steps are in the [ERA-firmware README](https://github.com/ERAWLT/ERA-firmware#verify-a-release).
+
 ## 📂 Repositories
 
-> ⚠️ **Open Source Status Notice**  
-> While ERA is committed to full open-source transparency, some repositories are currently only partially open. Certain proprietary components remain private due to ongoing refactoring, audits and pending patent applications. For partially open repositories, the published source code is provided for reference and review purposes but cannot be independently built without the private components. We are actively working toward making all code fully open source once these processes are complete.
->
-> **Status Legend:** 🟢 Fully Open | 🟡 Partially Open
+- 📦 **Main Firmware**: [ERA-firmware](https://github.com/ERAWLT/ERA-firmware)  
+  The primary application logic, user interface, wallet generation, transaction signing, and secure key handling code, with its modules: [ERA-framework](https://github.com/ERAWLT/ERA-framework), [ERA-apps](https://github.com/ERAWLT/ERA-apps), [ERA-crypto](https://github.com/ERAWLT/ERA-crypto), [libse](https://github.com/ERAWLT/libse), [secure_storage](https://github.com/ERAWLT/secure_storage), [ERA-Secret-Key-Protection](https://github.com/ERAWLT/ERA-Secret-Key-Protection), [ERA-BC-UR](https://github.com/ERAWLT/ERA-BC-UR), [EntropyGen](https://github.com/ERAWLT/EntropyGen), [ERA-Wallet-NFC-Backup](https://github.com/ERAWLT/ERA-Wallet-NFC-Backup), [ERA-fw-mailbox](https://github.com/ERAWLT/ERA-fw-mailbox), [ERA-version](https://github.com/ERAWLT/ERA-version).
 
-- 📦 **Main Firmware**: [ERA-Firmware](https://github.com/ERAWLT/ERA-Firmware-p) `🟡 Partially Open`  
-  Contains the primary application logic, user interface, wallet generation, transaction signing, and secure key handling code.
-
-- ⚙️ **Bootloader (MCUBoot-based)**: [ERA-Bootloader](https://github.com/ERAWLT/ERA-Bootloader-p) `🟡 Partially Open`  
-  Responsible for securely verifying the main firmware image signature and updating the main firmware. Ensures that only authenticated and cryptographically signed code can be executed.
-
-- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/ERA-Bootstrapper-p) `🟡 Partially Open`  
+- 🏁 **Bootstrapper**: [ERA-bootstrapper](https://github.com/ERAWLT/ERA-bootstrapper)  
   A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
 
-- 📱 **Companion App**: [ERA-Companion-App](https://github.com/ERAWLT/era-companion-app) `🟢 Fully Open`  
-  A mobile application for updating the ERA Wallet device firmware via NFC and performing device authenticity checks.
+- ⚙️ **Bootloader (MCUboot-based)**: source published later  
+  Responsible for securely verifying the main firmware image signature and updating the main firmware. Ensures that only authenticated and cryptographically signed code can be executed.
+
+- 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW)  
+  The iOS and Android app: links an ERA by NFC or QR, prepares the transactions the ERA signs, connects to dApps, updates the device's firmware over NFC, and checks the device's authenticity.
+
+- 🧩 **SDKs**: [era-connect-sdk](https://github.com/ERAWLT/era-connect-sdk) (TypeScript) and [era-connect-sdk-dart](https://github.com/ERAWLT/era-connect-sdk-dart) (Dart / Flutter)  
+  Air-gapped ERA integration for software wallets over animated QR codes: account linking and transaction signing.
+
+- 🎲 **Entropy Assessment**: [ERA-Entropy-Assessment](https://github.com/ERAWLT/ERA-Entropy-Assessment)  
+  An evaluation of the device's two hardware entropy sources against NIST SP 800-90B, SP 800-22, AIS-31 and PractRand.
+
+**ERA Lens**, ERA's transaction-parsing engine, is closed source. It ships as a separately signed plugin; the firmware builds without it.
 
 ## 🏗️ Secure Boot Architecture and Memory Layout
 
-ERA Wallet implements a **multi-stage secure boot sequence** that establishes an unbroken chain of trust from power-on to application execution. Built around the STM32H753 MCU—a high-performance Arm® Cortex®-M7 microcontroller with hardware-backed security features—the device ensures that only cryptographically authenticated code can ever run. Each stage verifies the next before transferring control, making it computationally infeasible for malicious or tampered firmware to execute.
+ERA Wallet implements a **multi-stage secure boot sequence** that establishes an unbroken chain of trust from power-on to application execution. Built around the STM32H753 MCU—a high-performance Arm® Cortex®-M7 microcontroller with hardware-backed security features—the device is built so that only code signed by ERA runs: each stage verifies the signature of the next before transferring control, and an image that fails the check is not started.
 
 The firmware comprises three distinct components, each residing in protected regions of flash memory:
 
 - 🏁 **Bootstrapper (0x08000000)** — *Root of Trust*  
-  The immutable foundation of ERA Wallet's security model. Burned into flash at manufacturing and protected against modification, the Bootstrapper executes first on every power-on. It cryptographically verifies the Bootloader's digital signature using the ATECC608 secure element before transferring execution. Because the Bootstrapper itself cannot be altered, it serves as the device's hardware root of trust—an attacker cannot bypass this verification layer without physical access to the secure element's private keys.
+  The immutable foundation of ERA Wallet's security model. Burned into flash at manufacturing and protected against modification, the Bootstrapper executes first on every power-on. It cryptographically verifies the Bootloader's digital signature using the ATECC608 secure element before transferring execution. Because the Bootstrapper itself cannot be altered, it serves as the device's hardware root of trust.
 
 - 🚀 **Bootloader (Primary: 0x08020000 | Reserve: 0x08040000)** — *Verified by Bootstrapper*  
-  Once authenticated by the Bootstrapper, the Bootloader assumes control and performs the same rigorous verification on the Main Firmware. It validates the firmware image signature against trusted public keys stored in the secure element, ensuring that only ERA-signed code proceeds to execution. The dual-slot architecture provides resilience: if the primary Bootloader becomes corrupted or a failed update occurs, the Bootstrapper can fall back to the reserve copy, preventing the device from being bricked. All cryptographic operations leverage the secure element, keeping signing keys isolated from software-accessible memory.
+  Once authenticated by the Bootstrapper, the Bootloader assumes control and performs the same rigorous verification on the Main Firmware. It validates the firmware image signature against trusted public keys stored in the secure element, ensuring that only ERA-signed code proceeds to execution. The dual-slot architecture provides resilience: if the primary Bootloader becomes corrupted or a failed update occurs, the Bootstrapper can fall back to the reserve copy, preventing the device from being bricked. The verification keys are held in the secure element; ERA's signing keys are kept on an offline, secure HSM and used only during signing.
 
 - 🧭 **Main Firmware (0x08060000)** — *Verified by Bootloader*  
   The application layer executes only after passing the Bootloader's signature verification. This is where wallet generation, transaction signing, user interface, and secure key management reside. By the time the Main Firmware runs, two independent verification stages have confirmed its authenticity. Combined with RDP Level 2 flash protection (which prevents external read-out of firmware and secrets), this layered architecture ensures that private keys and sensitive operations remain protected against both software exploits and physical attack vectors.
 
-> 🔐 **Why This Matters:** Each verification stage is cryptographically independent—compromising one layer does not grant access to the next. This defense-in-depth approach mirrors security architectures used in banking HSMs and military-grade systems, adapted for a consumer hardware wallet.
+> 🔐 **Why This Matters:** every stage checks the signature of the next before it runs it, starting from a bootstrapper that cannot be altered after production, so a modified bootloader or firmware is refused rather than started.
 
 ## ✨ Key Features
 
@@ -98,24 +105,19 @@ The firmware comprises three distinct components, each residing in protected reg
 
 ## 🚀 Getting Started
 
-For detailed instructions on building, flashing, and working with each firmware component, please refer to the respective repository’s README:
+For instructions on building and verifying each component, see its repository's README:
 
-- 🏁 **Bootstrapper**: [ERA-Bootstrapper](https://github.com/ERAWLT/Era-Bootstrapper-p)  
-  Visit the repository’s README for guidance on building and flashing the bootstrapper.
+- 📦 **Main Firmware**: [ERA-firmware](https://github.com/ERAWLT/ERA-firmware): build it, reproduce a release, and compare it with the published image.
+- 🏁 **Bootstrapper**: [ERA-bootstrapper](https://github.com/ERAWLT/ERA-bootstrapper): build the bootstrapper.
+- 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW): build the app.
 
-- ⚙️ **Bootloader (MCUBoot-based)**: [ERA-Bootloader](https://github.com/ERAWLT/Era-Bootloader-p)  
-  Consult the repository’s README for instructions on compiling, flashing, and updating the secure bootloader.
-
-- 📦 **Main Firmware**: [ERA-Firmware](https://github.com/ERAWLT/Era-Firmware-p)  
-  Check the repository’s README to learn how to build and deploy the main firmware, as well as configure key features and settings.
-  
 ## 🤝 Contributing
 
-We welcome contributions from the community! Whether you’re a developer, security researcher, or simply passionate about hardware wallets, your input is valuable. Please review our [Code of Conduct](https://github.com/ERAWLT/.github-private/blob/main/CODE_OF_CONDUCT.md) before submitting issues or pull requests.
+We welcome contributions from the community! Whether you’re a developer, security researcher, or simply passionate about hardware wallets, your input is valuable. Please review our [Code of Conduct](https://github.com/ERAWLT/.github/blob/main/CODE_OF_CONDUCT.md) before submitting issues or pull requests.
 
 ## 📜 License
 
-Unless otherwise specified, ERA repositories are licensed under the **Business Source License (BUSL)**. Specific license terms, usage grants, and change dates are indicated in each repository's LICENSE file. Please refer to the relevant repository for detailed licensing information. 
+Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. Specific license terms are in each repository's LICENSE file.
 
 ## 🌐 Find Us
 
@@ -126,4 +128,4 @@ Unless otherwise specified, ERA repositories are licensed under the **Business S
 
 ---
 
-Join us in shaping the future of secure, open-source cryptocurrency management. Your trust and feedback are invaluable. Together, we will build a safer, more accessible digital economy.
+Join us in shaping the future of secure, transparent cryptocurrency management. Your trust and feedback are invaluable. Together, we will build a safer, more accessible digital economy.
