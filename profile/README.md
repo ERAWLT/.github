@@ -27,17 +27,22 @@ ERA Wallet introduces a new generation of crypto asset management. By utilizing 
 
 ## 🔁 Verify the Firmware
 
-Firmware releases are reproducible. Each release on [ERA-firmware's Releases page](https://github.com/ERAWLT/ERA-firmware/releases) carries the signed firmware image and its hash; build the release's tag in the Docker image the repository provides and you get the same firmware image, byte for byte. The steps are in the [ERA-firmware README](https://github.com/ERAWLT/ERA-firmware#verify-a-release).
+Firmware releases are reproducible. Each release on [ERA-firmware's Releases page](https://github.com/ERAWLT/ERA-firmware/releases) carries the signed firmware image and the SHA-256 hash of the firmware inside it. You can check it in two ways:
+
+- **On your device**: Settings → About Device → System version → Main Firmware shows the hash the device calculates of the firmware it runs. Compare it with the published one, or press SHOW QR and scan the code with the ERA Wallet app or your phone's camera.
+- **From the source code**: build the release's tag in the Docker image the repository provides, and you get the same firmware image, byte for byte, with the same hash.
+
+The steps are in the [ERA-firmware README](https://github.com/ERAWLT/ERA-firmware#verify-a-release).
 
 ## 📂 Repositories
 
 - 📦 **Main Firmware**: [ERA-firmware](https://github.com/ERAWLT/ERA-firmware)  
   The primary application logic, user interface, wallet generation, transaction signing, and secure key handling code, with its modules: [ERA-framework](https://github.com/ERAWLT/ERA-framework), [ERA-apps](https://github.com/ERAWLT/ERA-apps), [ERA-crypto](https://github.com/ERAWLT/ERA-crypto), [libse](https://github.com/ERAWLT/libse), [secure_storage](https://github.com/ERAWLT/secure_storage), [ERA-Secret-Key-Protection](https://github.com/ERAWLT/ERA-Secret-Key-Protection), [ERA-BC-UR](https://github.com/ERAWLT/ERA-BC-UR), [EntropyGen](https://github.com/ERAWLT/EntropyGen), [ERA-Wallet-NFC-Backup](https://github.com/ERAWLT/ERA-Wallet-NFC-Backup), [ERA-fw-mailbox](https://github.com/ERAWLT/ERA-fw-mailbox), [ERA-version](https://github.com/ERAWLT/ERA-version).
 
-- 🏁 **Bootstrapper**: [ERA-bootstrapper](https://github.com/ERAWLT/ERA-bootstrapper)  
+- 🏁 **Bootstrapper**: closed for now, its source is published later  
   A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
 
-- ⚙️ **Bootloader (MCUboot-based)**: source published later  
+- ⚙️ **Bootloader (MCUboot-based)**: closed for now, its source is published later  
   Responsible for securely verifying the main firmware image signature and updating the main firmware. Ensures that only authenticated and cryptographically signed code can be executed.
 
 - 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW)  
@@ -71,7 +76,7 @@ The firmware comprises three distinct components, each residing in protected reg
 ## ✨ Key Features
 
 - 💳 **NFC Card Recovery**:  
-  Recover your wallet with single or multiple NFC-based recovery cards. More secure and robust than paper backups, the cards are password-protected, tamper-resistant, and easy to store discreetly.
+  Recover your wallet with single or multiple NFC-based recovery cards. More secure and robust than paper backups, the cards are password-protected and easy to store discreetly.
 
 - **🔐 Multi-Seed Wallet**:  
    Securely manage up to **10 wallets**, each with its own unique seed phrase, all in one device!
@@ -108,16 +113,17 @@ The firmware comprises three distinct components, each residing in protected reg
 For instructions on building and verifying each component, see its repository's README:
 
 - 📦 **Main Firmware**: [ERA-firmware](https://github.com/ERAWLT/ERA-firmware): build it, reproduce a release, and compare it with the published image.
-- 🏁 **Bootstrapper**: [ERA-bootstrapper](https://github.com/ERAWLT/ERA-bootstrapper): build the bootstrapper.
-- 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW): build the app.
+- 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW): the app's source code, what a build needs, and the tests.
 
-## 🤝 Contributing
+## 🐞 Issues
 
-We welcome contributions from the community! Whether you’re a developer, security researcher, or simply passionate about hardware wallets, your input is valuable. Please review our [Code of Conduct](https://github.com/ERAWLT/.github/blob/main/CODE_OF_CONDUCT.md) before submitting issues or pull requests.
+Found a bug, a build that does not match, or something unclear in the code? Open an issue. [What an issue must contain and where to open it](https://github.com/ERAWLT/.github/blob/main/CONTRIBUTING.md). We do not accept pull requests.
+
+Report a security problem privately, to [info@hwlt.io](mailto:info@hwlt.io), not in an issue.
 
 ## 📜 License
 
-Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. Specific license terms are in each repository's LICENSE file.
+Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. The firmware's modules that have no LICENSE file of their own are under the [LICENSE of ERA-firmware](https://github.com/ERAWLT/ERA-firmware/blob/develop/LICENSE); each README says which license applies.
 
 ## 🌐 Find Us
 

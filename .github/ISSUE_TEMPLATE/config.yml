@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/ERAWLT/.github/blob/main/CONTRIBUTING.md#security-problems-not-in-an-issue
+    about: Do not open a public issue. How to report a vulnerability privately.
+  - name: Order, delivery or repair
+    url: https://era-wallet.com/
+    about: Contact ERA through the website.

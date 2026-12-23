@@ -1,0 +1,41 @@
+name: A build does not match a release
+description: You built a release's tag, and your firmware image differs from the released one.
+body:
+  - type: input
+    id: tag
+    attributes:
+      label: Release tag
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Preset
+      options:
+        - release
+        - release_btc
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: How you built it
+      description: In the Docker image, or the system and the versions of the Arm toolchain, CMake and Python. List any change to the sources or the commands.
+    validations:
+      required: true
+  - type: textarea
+    id: compare
+    attributes:
+      label: Output of firmware_hash.py --compare
+      description: For your main-firmware.bin and the released signed file.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: buildinfo
+    attributes:
+      label: build-info.txt
+      description: From the generated folder of your build directory.
+      render: text
+    validations:
+      required: true
