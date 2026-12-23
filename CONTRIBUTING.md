@@ -9,7 +9,7 @@ problem, describe the fix in an issue.
 
 ## Security problems: not in an issue
 
-Do not report a vulnerability in a public issue. Write to [info@hwlt.io](mailto:info@hwlt.io) with
+Do not report a vulnerability in a public issue. Write to [security@hwlt.io](mailto:security@hwlt.io) with
 "Security" in the subject: what the problem is, which version it is in, and how to reproduce it.
 
 ## Where to open an issue

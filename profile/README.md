@@ -119,7 +119,7 @@ For instructions on building and verifying each component, see its repository's 
 
 Found a bug, a build that does not match, or something unclear in the code? Open an issue. [What an issue must contain and where to open it](https://github.com/ERAWLT/.github/blob/main/CONTRIBUTING.md). We do not accept pull requests.
 
-Report a security problem privately, to [info@hwlt.io](mailto:info@hwlt.io), not in an issue.
+Report a security problem privately, to [security@hwlt.io](mailto:security@hwlt.io), not in an issue.
 
 ## 📜 License
 
