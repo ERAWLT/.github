@@ -54,7 +54,7 @@ The steps are in the [ERA-firmware README](https://github.com/ERAWLT/ERA-firmwar
 - 🎲 **Entropy Assessment**: [ERA-Entropy-Assessment](https://github.com/ERAWLT/ERA-Entropy-Assessment)  
   An evaluation of the device's two hardware entropy sources against NIST SP 800-90B, SP 800-22, AIS-31 and PractRand.
 
-**ERA Lens**, ERA's transaction-parsing engine, is closed source. It ships as a separately signed plugin; the firmware builds without it.
+**ERA Lens**, ERA's transaction-parsing engine, and the **passkeys plugin** are closed source. Each ships as a separately signed plugin; the firmware builds without them.
 
 ## 🏗️ Secure Boot Architecture and Memory Layout
 
