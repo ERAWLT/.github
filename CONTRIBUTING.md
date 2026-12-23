@@ -16,8 +16,8 @@ Do not report a vulnerability in a public issue. Write to [security@hwlt.io](mai
 
 | The problem is in | Open it in |
 |---|---|
-| The device: its screens, wallets, signing, QR codes, NFC, backup cards | [ERA-firmware](https://github.com/ERAWLT/ERA-firmware/issues) |
-| The firmware's source code, in any of its modules, its build, or the simulator | [ERA-firmware](https://github.com/ERAWLT/ERA-firmware/issues) |
+| The device: its screens, wallets, signing, QR codes, NFC, backup cards | [ERA-firmware](https://github.com/ERAWLT/ERA-firmware-p/issues) |
+| The firmware's source code, in any of its modules, its build, or the simulator | [ERA-firmware](https://github.com/ERAWLT/ERA-firmware-p/issues) |
 | The ERA Wallet phone app | [ERA-SW](https://github.com/ERAWLT/ERA-SW/issues) |
 | An SDK | The SDK's own repository |
 
