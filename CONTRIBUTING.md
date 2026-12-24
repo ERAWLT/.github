@@ -4,13 +4,14 @@ ERA's source code is published so that anyone can read it, build it, and check t
 device is built from it. We welcome issues: bug reports, builds that do not match a release, questions
 about the code, and suggestions.
 
-**We do not accept pull requests.** A pull request is closed without a review. If you know how to fix a
+**We do not accept pull requests** to the firmware and the app. One is closed without a review. If you know how to fix a
 problem, describe the fix in an issue.
 
 ## Security problems: not in an issue
 
 Do not report a vulnerability in a public issue. Write to [security@hwlt.io](mailto:security@hwlt.io) with
 "Security" in the subject: what the problem is, which version it is in, and how to reproduce it.
+For an SDK, its own `SECURITY.md` says how.
 
 ## Where to open an issue
 
@@ -18,8 +19,8 @@ Do not report a vulnerability in a public issue. Write to [security@hwlt.io](mai
 |---|---|
 | The device: its screens, wallets, signing, QR codes, NFC, backup cards | [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware/issues) |
 | The firmware's source code, its build, its plugins, or the simulator | [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware/issues) |
-| The ERA Wallet phone app | [ERA-SW](https://github.com/ERAWLT/ERA-SW/issues) |
-| An SDK | The SDK's own repository |
+| The ERA Wallet phone app | [ERA-Soft-Wallet](https://github.com/ERAWLT/ERA-Soft-Wallet/issues) |
+| An SDK | The SDK's own repository, by its own rules |
 
 Questions about an order, a delivery or a repair do not belong here: use the contacts on
 [era-wallet.com](https://era-wallet.com/).

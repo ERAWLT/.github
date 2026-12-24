@@ -1,10 +1,8 @@
-# 🏛️ About ERA Devices
+# ERA Wallet
 
-**ERA** is redefining what a hardware wallet can be—**uncompromising security meets premium design**. Our published firmware source, secure element architecture, and intuitive interface come together in a sleek, credit-card form factor that doesn't ask you to choose between safety and elegance. Manage up to **10 wallets** on a single device, sign transactions air-gapped via QR codes, and rebuild the firmware yourself to check that it is the one ERA ships. No compromises. No blind trust. Just complete control over your digital assets.
+**A hardware wallet the size of a bank card that shows you what you sign.** Your keys stay on the device. You review the transaction on its own E Ink® screen and approve it there, by QR code or with a tap of your phone.
 
----
-
-# 🏦 ERA Wallet
+**[User Guide](https://erawlt.github.io/era-user-guide/)** · [ERA Wallet app](https://app.era-wallet.com/) · [Check a firmware release](https://github.com/ERAWLT/era-wallet-firmware#check-a-release) · [Website](https://era-wallet.com/) · [Help Center](https://chatwoot.help/hc/era-wallet)
 
 <p align="center">
   <img src="assets/ERaWallet.png" alt="ERA Wallet" width="280"/>
@@ -21,9 +19,42 @@
   
 </p>
 
-## 📝 Overview
+## ✨ What it does
 
-ERA Wallet introduces a new generation of crypto asset management. By utilizing a secure microcontroller with robust bootloaders and secure elements, ERA Wallet ensures that private keys remain isolated from network-connected environments while maintaining a user-friendly interface. Equipped with a large, high-contrast e-ink display with a bright backlight, simple touch controls, and advanced security mechanisms, ERA Wallet provides peace of mind for both novice users and seasoned crypto enthusiasts.
+The features of firmware 2.2.1 with the ERA Wallet app, with links to the user guide.
+
+- 🔍 **ERA Lens: read before you sign.** The device decodes the transaction itself, offline: the action, the amounts, who receives them, and the fee where the transaction states one. It marks what deserves a second look, such as an unlimited approval, and warns you before you sign when it cannot read all of it. [How a review looks](https://erawlt.github.io/era-user-guide/06-sign-ethereum.html) · [Warnings explained](https://erawlt.github.io/era-user-guide/06-warnings-explained.html)
+
+- ✍️ **Sign by QR code or by NFC.** With QR codes signing is air-gapped: the camera reads the request, the screen shows the signature. With **Tap Sign** in the ERA Wallet app you hold your phone to the device twice instead. Both ways you see the same review and approve on the device, and your keys never leave it. Signing over NFC is off until you turn it on. There is no USB data connection, no Bluetooth and no Wi-Fi. [Signing](https://erawlt.github.io/era-user-guide/06-sign-overview.html) · [Tap Sign](https://erawlt.github.io/era-user-guide/06-tap-sign.html)
+
+- 📱 **The ERA Wallet app, and the wallets you already use.** The [ERA Wallet app](https://app.era-wallet.com/) for iPhone and Android shows your balances, prepares transactions, connects to dApps and updates the device over NFC. The device also works by QR code with MetaMask, Rabby, OKX, Bitget, Sparrow, BlueWallet, Nunchuk, Solflare, Keplr, Tonkeeper and more. [Linking](https://erawlt.github.io/era-user-guide/05-linking-overview.html)
+
+- 👛 **Up to 18 wallets on one device.** 10 in the main space and 8 more in the Hidden Space, each with its own seed phrase, name and icon. A wallet can also have its own password and a passphrase. [Add a wallet](https://erawlt.github.io/era-user-guide/02-add-another-wallet.html)
+
+- 💳 **Backups you can choose.** An ERA Recovery Card, encrypted and locked with a PIN, restores a wallet with a tap. Or write the seed words on paper. Or create the wallet with Shamir shares, and keep the shares apart, on paper or on cards. [Backup methods](https://erawlt.github.io/era-user-guide/04-backup-overview.html)
+
+- 🗝️ **Hidden Space.** A second space with its own wallets, 2FA codes and passkeys. It has a PIN of its own, and you open it from the lock screen. [Create a hidden space](https://erawlt.github.io/era-user-guide/09-hidden-space.html)
+
+- 📖 **Address book.** Save the addresses you use under a name. When you sign, the device shows the name, and warns you when an address is blocked or only looks like a saved one. [Address book](https://erawlt.github.io/era-user-guide/03-address-book.html)
+
+- 🔐 **Two-factor authentication.** Your ERA holds the authenticator codes (TOTP) of your online accounts, and passkeys (FIDO2) that sign you in when you hold your phone to the device: up to 40 together in each space. The Bitcoin-only firmware has no 2FA. [2FA on ERA](https://erawlt.github.io/era-user-guide/08-2fa-overview.html)
+
+- 🌐 **Networks.** Bitcoin, Ethereum and EVM networks, Solana, TRON, XRP, Cardano, TON (GRAM), Sui, the Cosmos networks, Litecoin, Dogecoin, Dash and Bitcoin Cash. For Bitcoin there is [multisig](https://erawlt.github.io/era-user-guide/07-multisig-overview.html), and a [Bitcoin-only firmware](https://erawlt.github.io/era-user-guide/09-bitcoin-only-firmware.html). [Supported chains](https://erawlt.github.io/era-user-guide/03-supported-chains.html)
+
+- 🛡️ **Protection.** A secure element (ATECC608) guards your keys and limits wrong PIN entries. The device runs only firmware signed by ERA, and you can [rebuild that firmware yourself](#-verify-the-firmware). A new seed mixes the device's hardware random number generators with your own touches, motion and camera, if you wish.
+
+- 🧳 **Made to carry.** 5.5 mm thin, IP67 against water and dust, a 2.7-inch E Ink® touchscreen with a front light, wireless charging, and up to 180 days on one charge. When you are not signing, it can show [your own wallpaper](https://erawlt.github.io/era-user-guide/09-wallpaper.html) or [a book](https://erawlt.github.io/era-user-guide/09-ebook-reader.html).
+
+## 📚 User Guide
+
+Step-by-step pages with pictures: **[erawlt.github.io/era-user-guide](https://erawlt.github.io/era-user-guide/)**
+
+| You want to | Start here |
+|---|---|
+| Set up a new ERA | [Unbox and charge](https://erawlt.github.io/era-user-guide/01-unbox-and-power-on.html) · [Check that it is genuine](https://erawlt.github.io/era-user-guide/01-authenticity-check.html) · [Create your first wallet](https://erawlt.github.io/era-user-guide/01-create-first-wallet-simplified.html) |
+| Move from another wallet | [Restore from seed words](https://erawlt.github.io/era-user-guide/02-restore-from-seed-words.html) · [Restore from Shamir shares](https://erawlt.github.io/era-user-guide/02-restore-from-shamir-shares.html) |
+| Update the firmware | [Update over NFC](https://erawlt.github.io/era-user-guide/09-firmware-update.html) |
+| Add ERA to your own wallet or dApp | [Developer guide](https://erawlt.github.io/era-user-guide/10-dev-overview.html) |
 
 ## 🔁 Verify the Firmware
 
@@ -39,14 +70,8 @@ The steps are in the [firmware's README](https://github.com/ERAWLT/era-wallet-fi
 - 📦 **Main Firmware**: [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware)  
   The device's application, complete in one repository: the user interface, wallet generation, transaction signing and secure key handling, with the drivers, the libraries and the desktop simulator, the record of every release, and the script that checks a release against the source code.
 
-- 🏁 **Bootstrapper**: closed for now, its source is published later  
-  A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
-
-- ⚙️ **Bootloader (MCUboot-based)**: closed for now, its source is published later  
-  Responsible for securely verifying the main firmware image signature and updating the main firmware. Ensures that only authenticated and cryptographically signed code can be executed.
-
-- 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW)  
-  The iOS and Android app: links an ERA by NFC or QR, prepares the transactions the ERA signs, connects to dApps, updates the device's firmware over NFC, and checks the device's authenticity.
+- 📱 **ERA Wallet App**: [ERA-Soft-Wallet](https://github.com/ERAWLT/ERA-Soft-Wallet)  
+  The iPhone and Android app: links an ERA by NFC or QR code, prepares the transactions the ERA signs, connects to dApps, updates the device over NFC, and checks that it is genuine.
 
 - 🧩 **SDKs**: [era-connect-sdk](https://github.com/ERAWLT/era-connect-sdk) (TypeScript) and [era-connect-sdk-dart](https://github.com/ERAWLT/era-connect-sdk-dart) (Dart / Flutter)  
   Air-gapped ERA integration for software wallets over animated QR codes: account linking and transaction signing.
@@ -55,6 +80,8 @@ The steps are in the [firmware's README](https://github.com/ERAWLT/era-wallet-fi
   An evaluation of the device's two hardware entropy sources against NIST SP 800-90B, SP 800-22, AIS-31 and PractRand.
 
 **ERA Lens**, ERA's transaction-parsing engine, and the **passkeys plugin** are closed source. Each ships as a separately signed plugin; the firmware builds without them.
+
+The **bootstrapper** and the **bootloader** are closed for now; their source is published later. [What they do](#%EF%B8%8F-secure-boot-architecture-and-memory-layout).
 
 ## 🏗️ Secure Boot Architecture and Memory Layout
 
@@ -71,59 +98,15 @@ The firmware comprises three distinct components, each residing in protected reg
 - 🧭 **Main Firmware (0x08060000)** — *Verified by Bootloader*  
   The application layer executes only after passing the Bootloader's signature verification. This is where wallet generation, transaction signing, user interface, and secure key management reside. By the time the Main Firmware runs, two independent verification stages have confirmed its authenticity. Combined with RDP Level 2 flash protection (which prevents external read-out of firmware and secrets), this layered architecture ensures that private keys and sensitive operations remain protected against both software exploits and physical attack vectors.
 
-> 🔐 **Why This Matters:** every stage checks the signature of the next before it runs it, starting from a bootstrapper that cannot be altered after production, so a modified bootloader or firmware is refused rather than started.
-
-## ✨ Key Features
-
-- 💳 **NFC Card Recovery**:  
-  Recover your wallet with single or multiple NFC-based recovery cards. More secure and robust than paper backups, the cards are password-protected and easy to store discreetly.
-
-- **🔐 Multi-Seed Wallet**:  
-   Securely manage up to **10 wallets**, each with its own unique seed phrase, all in one device!
-  
-- 📱 **Air-gapped, seamless Transaction Signing via QR Codes**:  
-  Quickly and securely sign transactions without exposing private keys to connected devices. Simply scan a QR code presented on your mobile phone and on ERA Wallet’s e-ink display, verify transaction details, and confirm the signing action.
-
-- 🔍 **Deep Call-Data Parsing to Prevent Blind Signing**:  
-   Our advanced library meticulously parses all transaction call-data. Transaction details are clearly displayed on a large, high-contrast **2.7-inch E Ink® screen**. This ensures you have full transparency and control, so you'll never sign a transaction blindly.
-
-- 🔒 **Robust Key Protection**:  
-  Sensitive data is always stored securely encrypted, leveraging the on-board ATECC608 secure element. By leveraging a built-in monotonic counter, the secure element effectively resists brute force attacks, ensuring that private keys and critical information never leave the device or fall into unauthorized hands. This fortified, defense-in-depth approach significantly elevates the difficulty of extracting sensitive data, providing robust protection against unauthorized access.
-
-- 🛡️ **Secure Boot and Firmware Verification**:  
-  All firmware images, including updates, are cryptographically signed and verified using the secure element. The secure boot sequence ensures only authenticated firmware (verified by its image signature) is loaded. With flash memory protected by RDP-2, the device is resilient against attempts to read or tamper with firmware and sensitive data. This continuous chain of trust safeguards the device at every stage.
-
-- 🎲 **True Randomness for Key Generation**:  
-  Private keys are generated using multiple entropy sources, including a robust hardware RNG, user-interactive touchpad inputs, accelerometer data, and data from the camera. This layered entropy approach, which the user has full control over, ensures maximally unpredictable seed generation.
-
-- 💳 **Sleek, Slim Form Factor at 5.5mm thick**:  
-  ERA Wallet’s design is inspired by a bank card profile. Compact and lightweight, it’s easy to carry and store securely.
-
-- 💦 **Water Resistance - IP67 waterproof rating for ultimate durability**:  
-  ERA Wallet is designed to be water-resistant, providing protection against accidental spills, splashes, or even light rain. You can confidently carry your wallet in various environments without worrying about damage from water exposure, ensuring your funds remain secure in unpredictable situations.
-
-- 🔋 **Long Battery Life**:  
-  Efficient power management and low-consumption components enable extended battery life of up to 180 days. This ensures that your hardware wallet is ready whenever you need it, even after months in storage.
-
-- 📡 **Wireless Charging**:  
-  ERA Wallet supports wireless charging for hassle-free power management. Simply place the device on any compatible charging pad to recharge. This eliminates the need for cables, enhancing convenience and ensuring the device is always ready for use, even on the go.
-
-## 🚀 Getting Started
-
-For instructions on building and verifying each component, see its repository's README:
-
-- 📦 **Main Firmware**: [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware): check a release, build the firmware, run the simulator.
-- 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW): the app's source code, what a build needs, and the tests.
-
 ## 🐞 Issues
 
-Found a bug, a build that does not match, or something unclear in the code? Open an issue. [What an issue must contain and where to open it](https://github.com/ERAWLT/.github/blob/main/CONTRIBUTING.md). We do not accept pull requests.
+Found a bug, a build that does not match, or something unclear in the code? Open an issue. [What an issue must contain and where to open it](https://github.com/ERAWLT/.github/blob/main/CONTRIBUTING.md). We do not accept pull requests to the firmware and the app; the SDKs have rules of their own.
 
 Report a security problem privately, to [security@hwlt.io](mailto:security@hwlt.io), not in an issue.
 
 ## 📜 License
 
-Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. Third-party components keep their own licenses: the firmware's are listed in its [THIRD_PARTY_NOTICES](https://github.com/ERAWLT/era-wallet-firmware/blob/main/THIRD_PARTY_NOTICES.md).
+ERA's main firmware and the ERA Wallet app are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. Third-party components keep their own licenses: the firmware's are listed in its [THIRD_PARTY_NOTICES](https://github.com/ERAWLT/era-wallet-firmware/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## 🌐 Find Us
 
