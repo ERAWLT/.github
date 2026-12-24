@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in the device, the app or the source code does not work as it should.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An issue is public. **Never post a recovery phrase, a private key, a PIN, a password or a photo of a backup card.** Report a security problem by e-mail, not here: [how](https://github.com/ERAWLT/.github/blob/main/CONTRIBUTING.md#security-problems-not-in-an-issue).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "Device: Settings → About Device → System version. App: the app's version. Source code: the tag or the commit."
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Firmware edition
+      options:
+        - Multichain
+        - Bitcoin-only
+        - Not about the firmware
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and wallet app
+      description: If a phone or a computer takes part, its model and system version, and the wallet app with its version.
+  - type: input
+    id: network
+    attributes:
+      label: Network
+      description: For a transaction, an address or a link, for example Bitcoin or Ethereum.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: From a state we can recreate. Use a test wallet where you can.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: With the exact text of any message. Photos of the screen help, if they show nothing private.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often
+      options:
+        - Every time
+        - Sometimes
+        - Once
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues.
+          required: true
+        - label: This issue contains no recovery phrase, key, PIN or password.
+          required: true

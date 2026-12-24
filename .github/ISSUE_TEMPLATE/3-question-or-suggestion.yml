@@ -1,0 +1,22 @@
+name: Question or suggestion
+description: Ask about the source code, or suggest an improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The question, or the problem you want to solve
+      description: For a question about the code, give the repository, the file and the line, at which commit.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+      description: Leave it empty for a question. We do not accept pull requests; describe the change here.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues.
+          required: true
