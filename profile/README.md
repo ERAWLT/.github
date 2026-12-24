@@ -1,6 +1,14 @@
 # 🏛️ About ERA Devices
 
-**ERA** is redefining what a hardware wallet can be—**uncompromising security meets premium design**. Our published firmware source, secure element architecture, and intuitive interface come together in a sleek, credit-card form factor that doesn't ask you to choose between safety and elegance. Manage up to **18 wallets** on a single device, sign transactions air-gapped via QR codes or with a tap of your phone over NFC, and rebuild the firmware yourself to check that it is the one ERA ships. No compromises. No blind trust. Just complete control over your digital assets.
+**The wallet you never outgrow.**
+
+People grow in crypto, and their wallets don't grow with them. You start with something simple. Then you hold more, use more networks or want better backups, and you have to move to another tool and learn it all again. We think a wallet should adapt to you, not the other way round.
+
+So we built ERA: a hardware wallet the size of a bank card, and an app to go with it. **Simple by default. Powerful when you need it.** Start with one wallet and a recovery card. When you need more, it is already on the same device: up to **18 wallets**, Shamir backups, passphrases, Bitcoin multisig, many networks or Bitcoin only, and passkeys for your other accounts.
+
+And you can check what we do. You see what you sign on the device's own screen, and approve it by QR code or with a tap of your phone. We publish the firmware's source code, so you can rebuild a release and see that it is the one we ship.
+
+Our mission is to make digital ownership simple, secure and accessible for everyone.
 
 ---
 
