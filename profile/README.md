@@ -1,8 +1,15 @@
-# ERA Wallet
+# 🏛️ About ERA
 
-**A hardware wallet the size of a bank card that shows you what you sign.** Your keys stay on the device. You review the transaction on its own E Ink® screen and approve it there, by QR code or with a tap of your phone.
+**ERA makes self-custody you can check.** We build the ERA Wallet, a hardware wallet the size of a bank card, and the ERA Wallet app for your phone. The device keeps your keys and shows you what you sign. The app shows your balances and prepares your transactions. And we publish the firmware's source code, so that you can rebuild a release and see that it is the one we ship.
 
-**[User Guide](https://erawlt.github.io/era-user-guide/)** · [ERA Wallet app](https://app.era-wallet.com/) · [Check a firmware release](https://github.com/ERAWLT/era-wallet-firmware#check-a-release) · [Website](https://era-wallet.com/) · [Help Center](https://chatwoot.help/hc/era-wallet)
+| | | |
+|---|---|---|
+| 💳 **ERA Wallet** | The hardware wallet | [Website](https://era-wallet.com/) · [User Guide](https://erawlt.github.io/era-user-guide/) · [Help Center](https://chatwoot.help/hc/era-wallet) |
+| 📱 **ERA Wallet app** | For iPhone and Android | [Get the app](https://app.era-wallet.com/) · [Source code](https://github.com/ERAWLT/ERA-Soft-Wallet) |
+| 📦 **Firmware** | Source code and releases | [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware) · [Check a release](https://github.com/ERAWLT/era-wallet-firmware#check-a-release) |
+| 🧩 **For developers** | Add ERA to your wallet or dApp | [Developer guide](https://erawlt.github.io/era-user-guide/10-dev-overview.html) · [TypeScript SDK](https://github.com/ERAWLT/era-connect-sdk) · [Dart SDK](https://github.com/ERAWLT/era-connect-sdk-dart) |
+
+# 💳 The ERA Wallet
 
 <p align="center">
   <img src="assets/ERaWallet.png" alt="ERA Wallet" width="280"/>
@@ -19,7 +26,9 @@
   
 </p>
 
-## ✨ What it does
+You review a transaction on the device's own E Ink® screen and approve it there, by QR code or with a tap of your phone. Your keys stay on the device.
+
+## ✨ Key Features
 
 The features of firmware 2.2.1 with the ERA Wallet app, with links to the user guide.
 
@@ -54,7 +63,6 @@ Step-by-step pages with pictures: **[erawlt.github.io/era-user-guide](https://er
 | Set up a new ERA | [Unbox and charge](https://erawlt.github.io/era-user-guide/01-unbox-and-power-on.html) · [Check that it is genuine](https://erawlt.github.io/era-user-guide/01-authenticity-check.html) · [Create your first wallet](https://erawlt.github.io/era-user-guide/01-create-first-wallet-simplified.html) |
 | Move from another wallet | [Restore from seed words](https://erawlt.github.io/era-user-guide/02-restore-from-seed-words.html) · [Restore from Shamir shares](https://erawlt.github.io/era-user-guide/02-restore-from-shamir-shares.html) |
 | Update the firmware | [Update over NFC](https://erawlt.github.io/era-user-guide/09-firmware-update.html) |
-| Add ERA to your own wallet or dApp | [Developer guide](https://erawlt.github.io/era-user-guide/10-dev-overview.html) |
 
 ## 🔁 Verify the Firmware
 
