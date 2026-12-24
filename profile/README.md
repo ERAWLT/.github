@@ -27,17 +27,17 @@ ERA Wallet introduces a new generation of crypto asset management. By utilizing 
 
 ## 🔁 Verify the Firmware
 
-Firmware releases are reproducible. Each release on [ERA-firmware's Releases page](https://github.com/ERAWLT/ERA-firmware-p/releases) carries the signed firmware image and the SHA-256 hash of the firmware inside it. You can check it in two ways:
+Firmware releases are reproducible. Each release on the [Releases page](https://github.com/ERAWLT/era-wallet-firmware/releases) carries the signed firmware, the plugins whose source is open, and the SHA-256 hash of each. You can check it in two ways:
 
 - **On your device**: Settings → About Device → System version → Main Firmware shows the hash the device calculates of the firmware it runs. Compare it with the published one, or press SHOW QR and scan the code with the ERA Wallet app or your phone's camera.
-- **From the source code**: build the release's tag in the Docker image the repository provides, and you get the same firmware image, byte for byte, with the same hash.
+- **From the source code**: a script in the repository builds the release in Docker and compares the result, byte for byte, with what ERA released.
 
-The steps are in the [ERA-firmware README](https://github.com/ERAWLT/ERA-firmware-p#verify-a-release).
+The steps are in the [firmware's README](https://github.com/ERAWLT/era-wallet-firmware#check-a-release).
 
 ## 📂 Repositories
 
-- 📦 **Main Firmware**: [ERA-firmware](https://github.com/ERAWLT/ERA-firmware-p)  
-  The primary application logic, user interface, wallet generation, transaction signing, and secure key handling code, with its modules: [ERA-framework](https://github.com/ERAWLT/ERA-framework), [ERA-apps](https://github.com/ERAWLT/ERA-apps-p), [ERA-crypto](https://github.com/ERAWLT/ERA-crypto-p), [libse](https://github.com/ERAWLT/libse), [secure_storage](https://github.com/ERAWLT/secure_storage), [ERA-Secret-Key-Protection](https://github.com/ERAWLT/ERA-Secret-Key-Protection), [ERA-BC-UR](https://github.com/ERAWLT/ERA-BC-UR), [EntropyGen](https://github.com/ERAWLT/EntropyGen), [ERA-Wallet-NFC-Backup](https://github.com/ERAWLT/ERA-Wallet-NFC-Backup), [ERA-fw-mailbox](https://github.com/ERAWLT/ERA-fw-mailbox), [ERA-version](https://github.com/ERAWLT/ERA-version).
+- 📦 **Main Firmware**: [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware)  
+  The device's application, complete in one repository: the user interface, wallet generation, transaction signing and secure key handling, with the drivers, the libraries and the desktop simulator, the record of every release, and the script that checks a release against the source code.
 
 - 🏁 **Bootstrapper**: closed for now, its source is published later  
   A minimal, immutable ROM image that runs at startup. It verifies the bootloader image signature and applies any cryptographically validated bootloader updates before transferring execution to the bootloader. In addition, it performs bootloader recovery from the reserve slot in case of bootloader image corruption.
@@ -88,10 +88,10 @@ The firmware comprises three distinct components, each residing in protected reg
    Our advanced library meticulously parses all transaction call-data. Transaction details are clearly displayed on a large, high-contrast **2.7-inch E Ink® screen**. This ensures you have full transparency and control, so you'll never sign a transaction blindly.
 
 - 🔒 **Robust Key Protection**:  
-  Sensitive data is always stored securely encrypted, leveraging the on-board ATECC608 secure-element chip. By leveraging a built-in monotonic counter, the secure element effectively resists brute force attacks, ensuring that private keys and critical information never leave the device or fall into unauthorized hands. This fortified, defense-in-depth approach significantly elevates the difficulty of extracting sensitive data, providing robust protection against unauthorized access.
+  Sensitive data is always stored securely encrypted, leveraging the on-board ATECC608 secure element. By leveraging a built-in monotonic counter, the secure element effectively resists brute force attacks, ensuring that private keys and critical information never leave the device or fall into unauthorized hands. This fortified, defense-in-depth approach significantly elevates the difficulty of extracting sensitive data, providing robust protection against unauthorized access.
 
 - 🛡️ **Secure Boot and Firmware Verification**:  
-  All firmware images, including updates, are cryptographically signed and verified using the secure element chip. The secure boot sequence ensures only authenticated firmware (verified by its image signature) is loaded. With flash memory protected by RDP-2, the device is resilient against attempts to read or tamper with firmware and sensitive data. This continuous chain of trust safeguards the device at every stage.
+  All firmware images, including updates, are cryptographically signed and verified using the secure element. The secure boot sequence ensures only authenticated firmware (verified by its image signature) is loaded. With flash memory protected by RDP-2, the device is resilient against attempts to read or tamper with firmware and sensitive data. This continuous chain of trust safeguards the device at every stage.
 
 - 🎲 **True Randomness for Key Generation**:  
   Private keys are generated using multiple entropy sources, including a robust hardware RNG, user-interactive touchpad inputs, accelerometer data, and data from the camera. This layered entropy approach, which the user has full control over, ensures maximally unpredictable seed generation.
@@ -112,7 +112,7 @@ The firmware comprises three distinct components, each residing in protected reg
 
 For instructions on building and verifying each component, see its repository's README:
 
-- 📦 **Main Firmware**: [ERA-firmware](https://github.com/ERAWLT/ERA-firmware-p): build it, reproduce a release, and compare it with the published image.
+- 📦 **Main Firmware**: [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware): check a release, build the firmware, run the simulator.
 - 📱 **ERA Wallet App**: [ERA-SW](https://github.com/ERAWLT/ERA-SW): the app's source code, what a build needs, and the tests.
 
 ## 🐞 Issues
@@ -123,7 +123,7 @@ Report a security problem privately, to [security@hwlt.io](mailto:security@hwlt.
 
 ## 📜 License
 
-Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. The firmware's modules that have no LICENSE file of their own are under the [LICENSE of ERA-firmware](https://github.com/ERAWLT/ERA-firmware-p/blob/main/LICENSE); each README says which license applies.
+Unless otherwise specified, ERA's firmware and app repositories are source-available under the **Business Source License 1.1 (BUSL)**, with HWLT FZE as the licensor; each version converts to the GNU General Public License v2.0 or later three years after it is first published. The SDKs are Apache-2.0. Third-party components keep their own licenses: the firmware's are listed in its [THIRD_PARTY_NOTICES](https://github.com/ERAWLT/era-wallet-firmware/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## 🌐 Find Us
 

@@ -16,8 +16,8 @@ Do not report a vulnerability in a public issue. Write to [security@hwlt.io](mai
 
 | The problem is in | Open it in |
 |---|---|
-| The device: its screens, wallets, signing, QR codes, NFC, backup cards | [ERA-firmware](https://github.com/ERAWLT/ERA-firmware-p/issues) |
-| The firmware's source code, in any of its modules, its build, or the simulator | [ERA-firmware](https://github.com/ERAWLT/ERA-firmware-p/issues) |
+| The device: its screens, wallets, signing, QR codes, NFC, backup cards | [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware/issues) |
+| The firmware's source code, its build, its plugins, or the simulator | [era-wallet-firmware](https://github.com/ERAWLT/era-wallet-firmware/issues) |
 | The ERA Wallet phone app | [ERA-SW](https://github.com/ERAWLT/ERA-SW/issues) |
 | An SDK | The SDK's own repository |
 
@@ -40,10 +40,11 @@ Search the open and closed issues first. Write in English, one problem per issue
 
 **A build that does not match a release**
 
-- the release's tag, and the preset you built (`release` or `release_btc`);
+- the release's tag;
 - how you built it: in the Docker image, or with which system, compiler, CMake and Python versions;
-- the output of `scripts/firmware_hash.py --compare` for your image and the released file;
-- your build's `build-info.txt`.
+- the whole output of `releases/verify.py`; for a build of your own, the output of
+  `scripts/firmware_hash.py --compare` for your image and the released file, and your build's
+  `build-info.txt`.
 
 **A question or a suggestion**
 
